@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
-import EquipamentoComponent from './components/equipamento'
+import { useState, useEffect } from 'react'
+import EquipamentosComponent from './components/equipamentos'
+import FormEquipamentos from './components/NovaEquipanto'
 
 
 function App() {
@@ -7,32 +8,29 @@ function App() {
 
   async function loadEquipamentos() {
     try {
-      const res = await fetch ("http://localsost:3000/equipamentos")
+      const res = await fetch("http://localhost:3000/equipamentos")
       const data = await res.json()
-       setEquipamentos(data);
-     console.log(data);
-
+      setEquipamentos(data)
     } catch (error) {
       console.error(error);
     }
   }
 
-useEffect(() => {
-  loadEquipamentos
-}, [])
+  useEffect(() => {
+    loadEquipamentos()
+  }, [])
 
   return (
     <div>
+      <FormEquipamentos />
       <main>
-        {Equipamentos.map((Equipamento) => {
-          <Equipamentos data={Equipamento}/>
-        })}
+        {equipamentos.length > 0 ? (equipamentos.map((equipamento) => (
+          <equipamentosComponent key={equipamento.id} data={equipamento} />
+        ))) : <div>Loading....</div>}
       </main>
-
-    </div>
-      
-    
+     </div>
   )
 }
 
 export default App
+
